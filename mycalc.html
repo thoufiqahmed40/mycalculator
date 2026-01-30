@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thoufiq Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator {
+            background-color: white;
+            padding: 20px;
+            width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 100%;
+            height: 40px;
+            font-size: 18px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 45px;
+            height: 40px;
+            font-size: 18px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        .row {
+            text-align: center;
+        }
+
+        .equal {
+            width: 100%;
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="row">
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button onclick="setOperator('+')">+</button>
+    </div>
+
+    <div class="row">
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button onclick="setOperator('-')">-</button>
+    </div>
+
+    <div class="row">
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button onclick="setOperator('*')">×</button>
+    </div>
+
+    <div class="row">
+        <button onclick="addNumber('0')">0</button>
+        <button onclick="clearDisplay()">C</button>
+    </div>
+
+    <button class="equal" onclick="calculate()">=</button>
+</div>
+
+<script>
+    let firstNumber = "";
+    let secondNumber = "";
+    let operator = "";
+
+    function addNumber(num) {
+        if (operator === "") {
+            firstNumber = firstNumber + num;
+            document.getElementById("display").value = firstNumber;
+        } else {
+            secondNumber = secondNumber + num;
+            document.getElementById("display").value = secondNumber;
+        }
+    }
+
+    function setOperator(op) {
+        operator = op;
+        document.getElementById("display").value = "";
+    }
+
+    function calculate() {
+        let result = 0;
+
+        if (operator === "+") {
+            result = Number(firstNumber) + Number(secondNumber);
+        }
+        else if (operator === "-") {
+            result = Number(firstNumber) - Number(secondNumber);
+        }
+        else if (operator === "*") {
+            result = Number(firstNumber) * Number(secondNumber);
+        }
+
+        document.getElementById("display").value = result;
+
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+    }
+
+    function clearDisplay() {
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+        document.getElementById("display").value = "";
+    }
+</script>
+
+</body>
+</html>
